@@ -54,7 +54,7 @@ export async function buildApp(db: DB, c: Config, { logging = true, serveStatic 
     bodyLimit: 65536,
     requestTimeout: 15000,
     connectionTimeout: 10000,
-    trustProxy: false,
+    trustProxy: c.trustProxy,
   });
   await app.register(cookie);
   await app.register(helmet, {

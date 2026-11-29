@@ -1,9 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { config } from './config.js';
 import { openDB, migrate } from './db.js';
 import { hashPassword } from './security.js';
-import { upsertJob } from './jobs.js';
+import { seedDemo } from './demo.js';
 import { syncAll } from './importer.js';
 import { z } from 'zod';
 const command = process.argv[2];
@@ -19,13 +18,7 @@ try {
     console.log('Migrations applied');
   } else if (command === 'seed') {
     if (c.production) throw new Error('Demo seed is disabled in production');
-    const data = JSON.parse(await readFile('fixtures/jobs.json', 'utf8'));
-    await db.transaction(async (tx) => {
-      await tx.query(
-        "INSERT INTO sources(id,name) VALUES('demo','بيانات مسار التجريبية') ON CONFLICT DO NOTHING",
-      );
-      for (const j of data) await upsertJob(tx, 'demo', j, true);
-    });
+    await seedDemo(db);
     console.log('Demo jobs seeded');
   } else if (command === 'admin') {
     const b = z.object({ email: z.email(), password: z.string().min(14).max(128) }).parse({

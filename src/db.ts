@@ -37,13 +37,19 @@ export async function openDB(c: Config): Promise<DB> {
     return wrap(p);
   }
   const url = new URL(c.databaseUrl!);
-  if (
-    c.production &&
-    ['sslmode', 'sslcert', 'sslkey', 'sslrootcert'].some((k) => url.searchParams.has(k))
-  )
-    throw new Error('Configure TLS with DATABASE_CA_FILE, not URL SSL overrides');
+  if (c.production) {
+    if (['sslcert', 'sslkey', 'sslrootcert'].some((k) => url.searchParams.has(k)))
+      throw new Error('Configure TLS with DATABASE_CA_FILE, not URL SSL overrides');
+    // Hosted providers (e.g. Neon) append sslmode/channel_binding; TLS with full
+    // certificate verification is enforced below, so these hints are dropped.
+    const sslmode = url.searchParams.get('sslmode');
+    if (sslmode && !['require', 'verify-ca', 'verify-full'].includes(sslmode))
+      throw new Error('DATABASE_URL must not weaken TLS');
+    url.searchParams.delete('sslmode');
+    url.searchParams.delete('channel_binding');
+  }
   const pool = new pg.Pool({
-    connectionString: c.databaseUrl,
+    connectionString: url.toString(),
     max: 10,
     connectionTimeoutMillis: 5000,
     statement_timeout: 5000,
@@ -89,7 +95,7 @@ export async function migrate(db: DB) {
         .length
     )
       return;
-    await tx.exec(await readFile(path.resolve('migrations/001.sql'), 'utf8'));
+    await tx.exec(await readFile(new URL('../migrations/001.sql', import.meta.url), 'utf8'));
     await tx.query('INSERT INTO schema_migrations(version) VALUES($1)', ['001']);
   });
 }

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createHash } from 'node:crypto';
 const provider = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   name: z.string().min(1).max(100),
@@ -11,6 +12,7 @@ const provider = z.object({
 export type Provider = z.infer<typeof provider>;
 export interface Config {
   production: boolean;
+  trustProxy: boolean;
   origin: string;
   host: string;
   port: number;
@@ -24,11 +26,24 @@ export interface Config {
   logLevel: string;
 }
 export function config(env: NodeJS.ProcessEnv = process.env): Config {
-  const production = env.NODE_ENV === 'production';
-  const secret = env.APP_SECRET ?? '';
+  const onVercel = env.VERCEL === '1';
+  const production =
+    env.NODE_ENV === 'production' || (onVercel && env.VERCEL_ENV !== 'development');
+  // On Vercel without an explicit APP_SECRET, derive a stable one from the database
+  // credential (already the most sensitive server-only secret). Setting APP_SECRET is
+  // still preferred: rotating the DB password would otherwise invalidate sessions/MFA.
+  const secret =
+    env.APP_SECRET ??
+    (onVercel && env.DATABASE_URL
+      ? createHash('sha256').update(`masar:app-secret:${env.DATABASE_URL}`).digest('hex')
+      : '');
   if (!/^[a-f0-9]{64}$/i.test(secret))
     throw new Error('APP_SECRET must be a random 32-byte hex secret. See .env.example.');
-  const origin = new URL(env.APP_ORIGIN ?? 'http://127.0.0.1:4174');
+  const vercelHost =
+    env.VERCEL_ENV === 'production' ? env.VERCEL_PROJECT_PRODUCTION_URL : env.VERCEL_URL;
+  const origin = new URL(
+    env.APP_ORIGIN ?? (onVercel && vercelHost ? `https://${vercelHost}` : 'http://127.0.0.1:4174'),
+  );
   if (origin.pathname !== '/' || origin.search || origin.hash || origin.username || origin.password)
     throw new Error('APP_ORIGIN must be an origin only');
   if (production && origin.protocol !== 'https:')
@@ -47,6 +62,8 @@ export function config(env: NodeJS.ProcessEnv = process.env): Config {
     throw new Error('Duplicate provider IDs');
   return {
     production,
+    // Vercel's edge sets X-Forwarded-For itself, so the client IP is trustworthy there.
+    trustProxy: env.VERCEL === '1',
     origin: origin.origin,
     host,
     port: z.coerce
