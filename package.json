@@ -23,7 +23,7 @@
     "@electric-sql/pglite": "^0.6.0",
     "@fastify/cookie": "^11.0.2",
     "@fastify/helmet": "^13.0.2",
-    "@fastify/static": "^10.1.12",
+    "@fastify/static": "^9.3.0",
     "fastify": "^5.6.2",
     "ipaddr.js": "^2.2.0",
     "otpauth": "^9.4.1",
