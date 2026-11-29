@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#172d50" />
+    <title>مسار | خطوتك الجاية تبدأ هنا</title>
+    <meta
+      name="description"
+      content="واجهة مسار للبحث عن وظائف السعودية حسب المدينة والمؤهل والخبرة"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="مسار" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/platform.css" />
+  </head>
+  <body>
+    <img
+      class="site-landmarks-background"
+      src="/assets/saudi-landmarks.png"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+    <header>
+      <a class="brand" href="#" aria-label="مسار الرئيسية"
+        ><span class="brand-icon">م</span>مسار<span class="brand-dot">.</span></a
+      >
+      <nav>
+        <button class="nav active" id="allTab">اكتشف الوظائف</button
+        ><button class="nav" id="savedTab">الوظائف المحفوظة <span id="savedCount">0</span></button
+        ><a class="nav account-link" href="/account.html">حسابي</a>
+      </nav>
+      <span class="country">◉ &nbsp; صُنع لطموحك في السعودية</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> لكل طموح، مسار</span>
+          <h1>فرصتك الجاية،<br />أقرب <span>مما تتخيل.</span></h1>
+          <p>اكتشف الوظيفة اللي تناسب مهاراتك وطموحك.<br />فرص من أنحاء المملكة، في مكان واحد.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-label">الخطوة القادمة لك</div>
+          <div class="stairs"><span></span><span></span><span></span><span></span></div>
+          <div class="star">✳</div>
+          <div class="float-label">طموحك يستاهل فرصة <b>✦</b></div>
+          <span class="art-caption">YOUR NEXT CHAPTER</span>
+        </div>
+      </section>
+      <form id="searchForm" class="search-bar">
+        <label class="keyword"
+          ><span>⌕</span
+          ><input
+            id="query"
+            placeholder="المسمى الوظيفي، المهارة أو الشركة"
+            aria-label="البحث بالمسمى أو المهارة أو الشركة" /></label
+        ><label class="city-search"
+          ><span>⌖</span
+          ><select id="city" aria-label="المدينة">
+            <option value="">كل مدن المملكة</option>
+            <option>الرياض</option>
+            <option>جدة</option>
+            <option>الدمام</option>
+            <option>مكة المكرمة</option>
+            <option>الخبر</option>
+          </select></label
+        ><button class="primary" type="submit">ابحث عن فرصة <span>⌕</span></button>
+      </form>
+      <div class="popular">
+        <span>عمليات بحث شائعة:</span><button data-query="تقنية">التقنية</button
+        ><button data-query="تسويق">التسويق</button
+        ><button data-query="خدمة عملاء">خدمة العملاء</button
+        ><button id="remoteQuick">عن بُعد</button>
+      </div>
+      <section class="workspace" id="results">
+        <aside id="filters">
+          <div class="filter-title">
+            <h2>خصّص بحثك</h2>
+            <button id="reset">مسح الكل</button>
+          </div>
+          <div class="filter-block">
+            <h3>طريقة العمل</h3>
+            <label><input type="checkbox" name="mode" value="حضوري" /> حضوري</label
+            ><label><input type="checkbox" name="mode" value="عن بُعد" /> عن بُعد</label
+            ><label><input type="checkbox" name="mode" value="هجين" /> هجين</label>
+          </div>
+          <div class="filter-block">
+            <h3>نوع العقد</h3>
+            <label><input type="checkbox" name="contract" value="دائم" /> دائم</label
+            ><label><input type="checkbox" name="contract" value="موسمي" /> موسمي</label
+            ><label><input type="checkbox" name="contract" value="مؤقت" /> مؤقت</label>
+          </div>
+          <div class="filter-block">
+            <label class="field-label" for="experience">مستوى الخبرة</label
+            ><select id="experience">
+              <option value="">كل المستويات</option>
+              <option value="0">بدون خبرة</option>
+              <option value="1">١–٣ سنوات</option>
+              <option value="4">٤ سنوات فأكثر</option></select
+            ><label class="field-label" for="education">المؤهل العلمي</label
+            ><select id="education">
+              <option value="">كل المؤهلات</option>
+              <option>ثانوي</option>
+              <option>دبلوم</option>
+              <option>بكالوريوس</option>
+            </select>
+          </div>
+          <div class="filter-block">
+            <h3>الراتب الشهري</h3>
+            <div class="range-heading"><span>الحد الأدنى</span><b id="salaryLabel">أي راتب</b></div>
+            <input
+              id="salary"
+              type="range"
+              min="0"
+              max="20000"
+              step="1000"
+              value="0"
+              aria-label="الحد الأدنى للراتب"
+            /><label class="unknown"
+              ><input id="unknown" type="checkbox" checked /> تضمين الراتب غير المعلن</label
+            >
+          </div>
+          <div class="filter-note">
+            ✧ <strong>فرص تناسبك أكثر</strong>
+            <p>ابدأ بفلاتر قليلة، ووسّع خياراتك لاكتشاف مسارات جديدة.</p>
+          </div>
+        </aside>
+        <div class="results">
+          <div class="results-heading">
+            <div>
+              <span class="section-kicker">خطوة جديدة في مسارك</span>
+              <h2 id="resultsTitle">اكتشف الفرص <span id="count"></span></h2>
+            </div>
+            <div class="result-controls">
+              <button id="mobileFilters">الفلاتر ☷</button
+              ><select id="sort" aria-label="ترتيب النتائج">
+                <option value="new">الأحدث أولًا</option>
+                <option value="salary">الأعلى راتبًا</option>
+              </select>
+            </div>
+          </div>
+          <div class="demo-notice">
+            <span>تنبيه</span> البيانات التجريبية مميزة بوضوح. الوظائف الفعلية تظهر بعد مراجعة
+            مصدرها.
+          </div>
+          <div id="chips" class="chips"></div>
+          <div id="jobs" class="jobs" aria-live="polite"></div>
+          <div class="pagination">
+            <button id="previousPage">السابق</button><span id="pageStatus"></span
+            ><button id="nextPage">التالي</button>
+          </div>
+          <div class="end-note">كل خطوة صغيرة، تقرّبك من فرصة أكبر. <span>✦</span></div>
+        </div>
+      </section>
+      <section class="bottom-banner">
+        <div>
+          <span>المستقبل يبدأ بخطوة</span>
+          <h2>مسارك المهني، على مقاس طموحك.</h2>
+          <p>ابحث، اكتشف، واحفظ الفرص اللي تهمك.</p>
+        </div>
+        <span class="banner-mark" aria-hidden="true">✳</span>
+      </section>
+      <section class="install-panel">
+        <div>
+          <h2>مسار معك، وين ما كنت.</h2>
+          <p>أضف مسار لجهازك وافتحه من أيقونته مباشرة.</p>
+          <p id="offlineStatus" role="status">جارٍ تجهيز الاستخدام بدون إنترنت…</p>
+        </div>
+        <div class="install-actions">
+          <button class="primary" id="installApp">تثبيت مسار على الجهاز</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="installHelp">
+      <button class="close" id="closeInstallHelp" aria-label="إغلاق تعليمات التثبيت">×</button>
+      <h2>ثبّت مسار على جهازك</h2>
+      <ul>
+        <li>
+          <strong>الكمبيوتر أو Android:</strong> افتح الرابط في Chrome أو Edge، ثم من قائمة المتصفح
+          اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية، إذا كان الخيار متاحًا.
+        </li>
+        <li>
+          <strong>iPhone وiPad:</strong> افتح الرابط في Safari، ثم مشاركة، ثم إضافة إلى الشاشة
+          الرئيسية.
+        </li>
+      </ul>
+      <p>
+        إذا لم يظهر خيار التثبيت داخل كودكس، افتح رابط المعاينة في متصفح الجهاز. رابط المعاينة
+        المحلية يعمل على هذا الكمبيوتر فقط؛ التثبيت على هاتف آخر يحتاج نشر الموقع على رابط HTTPS.
+      </p>
+      <p>العمل دون اتصال يشمل الواجهة العامة، ولا يجلب وظائف جديدة.</p>
+    </dialog>
+    <footer>
+      <a class="brand" href="#">مسار.</a>
+      <p>فرص أقرب. خيارات أوضح. مستقبل أجمل.</p>
+      <span>منصة وظائف • السعودية</span>
+    </footer>
+    <dialog id="details">
+      <button class="close" id="closeDialog" aria-label="إغلاق">×</button>
+      <div id="detailContent"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+    <script src="/install.js" defer></script>
+  </body>
+</html>

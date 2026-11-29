@@ -1,0 +1,13 @@
+node_modules/
+build/
+.env
+.env.*
+!.env.example
+.local/
+*.log
+*.zip
+*.tar.gz
+backups/
+coverage/
+.DS_Store
+.openai/

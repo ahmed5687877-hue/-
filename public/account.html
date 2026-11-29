@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>حسابي | مسار</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/platform.css" />
+  </head>
+  <body>
+    <a class="main-link" href="/">العودة للوظائف</a>
+    <main class="account-page">
+      <h1>حسابك في مسار</h1>
+      <p>احفظ الفرص التي تهمك وتابعها من أجهزتك.</p>
+      <p id="message" class="form-status" role="status"></p>
+      <section id="loginSection">
+        <form id="loginForm">
+          <h2>تسجيل الدخول</h2>
+          <label
+            >البريد الإلكتروني<input
+              type="email"
+              name="email"
+              required
+              autocomplete="username"
+              maxlength="254" /></label
+          ><label
+            >كلمة المرور<input
+              type="password"
+              name="password"
+              required
+              minlength="12"
+              maxlength="128"
+              autocomplete="current-password" /></label
+          ><button class="primary">دخول</button>
+        </form>
+        <details>
+          <summary>حساب جديد</summary>
+          <form id="registerForm">
+            <label
+              >الاسم<input
+                name="name"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="name" /></label
+            ><label
+              >البريد الإلكتروني<input
+                type="email"
+                name="email"
+                required
+                maxlength="254"
+                autocomplete="username" /></label
+            ><label
+              >كلمة المرور — ١٢ حرفًا على الأقل<input
+                type="password"
+                name="password"
+                required
+                minlength="12"
+                maxlength="128"
+                autocomplete="new-password" /></label
+            ><button class="primary">إنشاء حساب</button>
+          </form>
+        </details>
+      </section>
+      <section id="profileSection" hidden>
+        <h2 id="welcome"></h2>
+        <p id="accountEmail"></p>
+        <a href="/" class="text-link">استعراض الوظائف والمفضلة</a>
+        <p><a href="/admin" id="adminLink" class="text-link" hidden>لوحة الإدارة</a></p>
+        <button id="enableMfa" class="secondary">تفعيل التحقق الثنائي</button>
+      </section>
+      <section id="mfaSection" hidden>
+        <h2>التحقق الثنائي</h2>
+        <p id="mfaExplanation">أدخل الرمز من تطبيق المصادقة.</p>
+        <div id="setupSecret" hidden>
+          <p>أضف المفتاح التالي يدويًا إلى تطبيق المصادقة. احتفظ به في مكان آمن ولا تشاركه.</p>
+          <code id="secretValue"></code>
+        </div>
+        <form id="mfaForm">
+          <label
+            >رمز التحقق<input
+              name="code"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              minlength="6"
+              maxlength="6"
+              required
+              autocomplete="one-time-code" /></label
+          ><button class="primary">تحقق</button>
+        </form>
+      </section>
+      <button id="logout" class="secondary" hidden>تسجيل الخروج</button>
+      <p class="detail-intro">
+        الحساب لا يستقبل سيرًا ذاتية أو طلبات توظيف في هذه النسخة. البريد غير موثق؛ استعادة كلمة
+        المرور بالبريد ليست مفعلة بعد.
+      </p>
+    </main>
+    <script src="/account.js" defer></script>
+  </body>
+</html>

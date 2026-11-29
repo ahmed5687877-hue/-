@@ -1,0 +1,49 @@
+# Local development only. Production requires verified PostgreSQL TLS and separate roles.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: masar
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node scripts/setup-local.cjs first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d masar']
+      interval: 5s
+      retries: 15
+  migrate:
+    build: .
+    environment: &app-env
+      NODE_ENV: development
+      DB_MODE: postgres
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/masar
+      APP_SECRET: ${APP_SECRET:?Generate a secret first}
+      APP_ORIGIN: http://127.0.0.1:4174
+      HOST: 0.0.0.0
+      PORT: 4174
+    depends_on:
+      db:
+        condition: service_healthy
+    command: [node, build/cli.js, migrate]
+  web:
+    build: .
+    environment: *app-env
+    ports:
+      - 127.0.0.1:4174:4174
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  worker:
+    build: .
+    environment:
+      <<: *app-env
+      JOB_PROVIDERS: ${JOB_PROVIDERS:-[]}
+    command: [node, build/cli.js, worker]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+volumes:
+  postgres-data:

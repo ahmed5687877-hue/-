@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>إدارة مسار</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/platform.css" />
+  </head>
+  <body>
+    <a class="main-link" href="/">العودة للموقع</a
+    ><a class="main-link" href="/account.html">حسابي</a>
+    <main class="admin-panel">
+      <h1>لوحة الإدارة</h1>
+      <p id="message" class="form-status" role="status">جارٍ التحقق من صلاحياتك…</p>
+      <div id="adminContent" hidden>
+        <section>
+          <div class="admin-toolbar">
+            <h2>مراجعة الوظائف</h2>
+            <select id="jobStatus" aria-label="حالة الوظائف">
+              <option value="pending">بانتظار المراجعة</option>
+              <option value="published">منشورة</option>
+              <option value="hidden">مخفية</option>
+              <option value="closed">مغلقة</option></select
+            ><button id="refresh" class="secondary">تحديث</button>
+          </div>
+          <p>
+            تحقق من المصدر والوصف ورابط التقديم قبل النشر. الإعلانات المستوردة الجديدة لا تُنشر
+            تلقائيًا.
+          </p>
+          <div id="jobs"></div>
+          <div class="pagination">
+            <button id="previous">السابق</button><span id="page"></span
+            ><button id="next">التالي</button>
+          </div>
+        </section>
+        <details>
+          <summary>إضافة وظيفة</summary>
+          <form id="jobForm">
+            <div class="admin-grid">
+              <label>المسمى<input name="title" maxlength="200" required /></label
+              ><label>الشركة<input name="company" maxlength="200" required /></label
+              ><label>المدينة<input name="city" maxlength="80" required /></label
+              ><label>التصنيف<input name="category" maxlength="200" /></label
+              ><label
+                >طريقة العمل<select name="mode">
+                  <option>حضوري</option>
+                  <option>عن بُعد</option>
+                  <option>هجين</option>
+                  <option>غير محدد</option>
+                </select></label
+              ><label
+                >نوع العقد<select name="contract">
+                  <option>دائم</option>
+                  <option>مؤقت</option>
+                  <option>موسمي</option>
+                  <option>غير محدد</option>
+                </select></label
+              ><label
+                >المؤهل<select name="education">
+                  <option>غير محدد</option>
+                  <option>ثانوي</option>
+                  <option>دبلوم</option>
+                  <option>بكالوريوس</option>
+                  <option>ماجستير</option>
+                  <option>دكتوراه</option>
+                </select></label
+              ><label
+                >سنوات الخبرة — اتركه فارغًا إن لم يُذكر<input
+                  type="number"
+                  name="experience"
+                  min="0"
+                  max="60" /></label
+              ><label
+                >الحد الأدنى للراتب الشهري بالريال<input
+                  type="number"
+                  name="salaryMin"
+                  min="0"
+                  max="1000000" /></label
+              ><label
+                >الحد الأعلى للراتب الشهري بالريال<input
+                  type="number"
+                  name="salaryMax"
+                  min="0"
+                  max="1000000" /></label
+              ><label class="wide"
+                >المهارات — افصل بفاصلة<input name="skills" maxlength="2000" /></label
+              ><label class="wide"
+                >رابط التقديم HTTPS<input type="url" name="applyUrl" maxlength="2000" /></label
+              ><label class="wide"
+                >الوصف كنص فقط<textarea
+                  name="description"
+                  rows="6"
+                  required
+                  minlength="10"
+                  maxlength="20000"
+                ></textarea>
+              </label>
+            </div>
+            <button class="primary">حفظ للمراجعة</button>
+          </form>
+        </details>
+        <section id="managerOnly" hidden>
+          <h2>مصادر الوظائف والمزامنة</h2>
+          <div id="sources"></div>
+          <div id="syncRuns" class="plain-list"></div>
+          <h2>إدارة الحسابات</h2>
+          <div id="users" class="plain-list"></div>
+          <h2>سجل العمليات</h2>
+          <div id="audit" class="plain-list"></div>
+        </section>
+      </div>
+    </main>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

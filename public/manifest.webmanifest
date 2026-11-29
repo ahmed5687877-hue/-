@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "مسار | فرصتك الجاية",
+  "short_name": "مسار",
+  "description": "ابحث عن فرصتك واحفظ وظائفك المفضلة — نموذج تجريبي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#172d50",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
