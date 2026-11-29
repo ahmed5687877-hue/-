@@ -1,6 +1,8 @@
+// Vercel picks the Fastify entrypoint by looking for a direct fastify import.
+import 'fastify';
 import { config } from './config.js';
 import { openDB } from './db.js';
-import { buildApp } from './app.js';
+import { buildApp } from './build-app.js';
 const c = config(),
   db = await openDB(c),
   app = await buildApp(db, c);

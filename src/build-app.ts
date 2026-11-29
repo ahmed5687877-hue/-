@@ -2,7 +2,7 @@ import Fastify, { type FastifyRequest } from 'fastify';
 import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
 import staticFiles from '@fastify/static';
-import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { z, ZodError } from 'zod';
 import type { Config } from './config.js';
@@ -474,7 +474,8 @@ export async function buildApp(db: DB, c: Config, { logging = true, serveStatic 
   });
   if (serveStatic) {
     await app.register(staticFiles, {
-      root: path.resolve('public'),
+      // Module-relative so Vercel's file tracer bundles public/ into the function.
+      root: fileURLToPath(new URL('../public/', import.meta.url)),
       maxAge: 0,
       dotfiles: 'deny',
       index: ['index.html'],

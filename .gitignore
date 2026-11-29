@@ -11,3 +11,5 @@ backups/
 coverage/
 .DS_Store
 .openai/
+.vercel
+.env*

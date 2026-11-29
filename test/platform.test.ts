@@ -2,7 +2,7 @@ import test, { before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { buildApp } from '../src/app.js';
+import { buildApp } from '../src/build-app.js';
 import { openDB, migrate, type DB } from '../src/db.js';
 import { config } from '../src/config.js';
 import { hashPassword, totp, encrypt } from '../src/security.js';
