@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 const provider = z.object({
+  kind: z.enum(['standard', 'jsearch']).optional(),
   id: z.string().regex(/^[a-z0-9-]{1,40}$/),
   name: z.string().min(1).max(100),
   url: z.url().startsWith('https://'),

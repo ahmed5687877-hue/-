@@ -3,7 +3,8 @@ import { config } from './config.js';
 import { openDB, migrate } from './db.js';
 import { hashPassword } from './security.js';
 import { seedDemo } from './demo.js';
-import { syncAll } from './importer.js';
+import { syncAll, syncSource } from './importer.js';
+import { jsearchProvider } from './jsearch.js';
 import { z } from 'zod';
 const command = process.argv[2];
 const c = config();
@@ -13,7 +14,12 @@ if (command === 'worker' && process.env.WORKER_DATABASE_URL)
   c.databaseUrl = process.env.WORKER_DATABASE_URL;
 const db = await openDB(c);
 try {
-  if (command === 'migrate') {
+  if (command === 'jsearch') {
+    if (!process.env.RAPIDAPI_KEY) throw new Error('RAPIDAPI_KEY is required');
+    const result = await syncSource(db, jsearchProvider);
+    console.log(JSON.stringify(result));
+    if ('failed' in result) process.exitCode = 1;
+  } else if (command === 'migrate') {
     await migrate(db);
     console.log('Migrations applied');
   } else if (command === 'seed') {

@@ -6,6 +6,7 @@ import { z } from 'zod';
 import type { DB } from './db.js';
 import type { Config, Provider } from './config.js';
 import { jobSchema, upsertJob } from './jobs.js';
+import { mapJSearch } from './jsearch.js';
 export function isPublicAddress(address: string) {
   try {
     const a = ipaddr.process(address);
@@ -16,6 +17,14 @@ export function isPublicAddress(address: string) {
 }
 export async function safeFetch(provider: Provider): Promise<unknown> {
   const url = new URL(provider.url);
+  const jsearch = provider.kind === 'jsearch';
+  if (
+    jsearch &&
+    (url.origin !== 'https://jsearch.p.rapidapi.com' ||
+      url.pathname !== '/search-v2' ||
+      url.searchParams.get('num_pages') !== '1')
+  )
+    throw new Error('SOURCE_URL_REJECTED');
   if (url.protocol !== 'https:' || url.username || url.password || (url.port && url.port !== '443'))
     throw new Error('SOURCE_URL_REJECTED');
   const addresses = await lookup(url.hostname, { all: true, verbatim: true });
@@ -40,7 +49,11 @@ export async function safeFetch(provider: Provider): Promise<unknown> {
         headers: {
           accept: 'application/json',
           'accept-encoding': 'identity',
-          ...(auth ? { authorization: 'Bearer ' + auth } : {}),
+          ...(auth
+            ? jsearch
+              ? { 'x-rapidapi-key': auth, 'x-rapidapi-host': 'jsearch.p.rapidapi.com' }
+              : { authorization: 'Bearer ' + auth }
+            : {}),
         },
         lookup: ((_host: any, options: any, callback: any) =>
           options.all
@@ -50,7 +63,15 @@ export async function safeFetch(provider: Provider): Promise<unknown> {
       (res) => {
         if (res.statusCode !== 200 || !res.headers['content-type']?.includes('application/json')) {
           res.destroy();
-          done(new Error('SOURCE_RESPONSE_REJECTED'));
+          done(
+            new Error(
+              res.statusCode === 429
+                ? 'SOURCE_QUOTA_EXCEEDED'
+                : res.statusCode === 401 || res.statusCode === 403
+                  ? 'SOURCE_ACCESS_DENIED'
+                  : 'SOURCE_RESPONSE_REJECTED',
+            ),
+          );
           return;
         }
         const chunks: Buffer[] = [];
@@ -65,7 +86,8 @@ export async function safeFetch(provider: Provider): Promise<unknown> {
         res.on('error', () => done(new Error('SOURCE_NETWORK_ERROR')));
         res.on('end', () => {
           try {
-            done(undefined, JSON.parse(Buffer.concat(chunks).toString('utf8')));
+            const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+            done(undefined, jsearch ? mapJSearch(data) : data);
           } catch {
             done(new Error('SOURCE_INVALID_JSON'));
           }
